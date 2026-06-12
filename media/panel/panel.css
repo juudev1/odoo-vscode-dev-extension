@@ -1,0 +1,171 @@
+body {
+    font-family: var(--vscode-font-family);
+    color: var(--vscode-foreground);
+    font-size: 13px;
+    padding: 10px 14px 16px;
+}
+
+.section {
+    display: block;
+    margin: 12px 0 4px;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--vscode-descriptionForeground);
+}
+
+input[type="text"] {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 4px 6px;
+    border-radius: 2px;
+    background: var(--vscode-input-background);
+    color: var(--vscode-input-foreground);
+    border: 1px solid var(--vscode-input-border, transparent);
+    outline-color: var(--vscode-focusBorder);
+}
+
+input[type="text"]::placeholder {
+    color: var(--vscode-input-placeholderForeground);
+}
+
+/* ---------- Combobox con búsqueda ---------- */
+.combo {
+    position: relative;
+}
+
+.combo-list {
+    position: absolute;
+    z-index: 10;
+    left: 0;
+    right: 0;
+    max-height: 190px;
+    overflow-y: auto;
+    background: var(--vscode-dropdown-background);
+    border: 1px solid var(--vscode-dropdown-border, rgba(128, 128, 128, 0.35));
+    border-radius: 2px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.combo-item {
+    padding: 4px 8px;
+    cursor: pointer;
+    display: flex;
+    gap: 8px;
+    align-items: baseline;
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+.combo-item.active,
+.combo-item:hover {
+    background: var(--vscode-list-activeSelectionBackground);
+    color: var(--vscode-list-activeSelectionForeground);
+}
+
+.combo-item.selected {
+    font-weight: 600;
+}
+
+.combo-detail {
+    margin-left: auto;
+    font-size: 11px;
+    color: var(--vscode-descriptionForeground);
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.combo-item.active .combo-detail,
+.combo-item:hover .combo-detail {
+    color: inherit;
+}
+
+.combo-empty {
+    padding: 6px 8px;
+    color: var(--vscode-descriptionForeground);
+    font-size: 12px;
+}
+
+/* ---------- Listas de checkboxes ---------- */
+.checklist {
+    max-height: 150px;
+    overflow-y: auto;
+    border: 1px solid var(--vscode-widget-border, rgba(128, 128, 128, 0.25));
+    border-radius: 2px;
+    padding: 4px 6px;
+}
+
+.checklist label,
+.chkrow {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    padding: 2px 0;
+    cursor: pointer;
+}
+
+.checklist .desc {
+    color: var(--vscode-descriptionForeground);
+    font-size: 11px;
+    margin-left: auto;
+    text-align: right;
+}
+
+/* ---------- Botones ---------- */
+.buttons {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 4px;
+}
+
+button {
+    flex: 1;
+    padding: 7px 8px;
+    border: none;
+    border-radius: 2px;
+    cursor: pointer;
+    font-weight: 600;
+    font-family: inherit;
+}
+
+#btnRun {
+    background: var(--vscode-button-background);
+    color: var(--vscode-button-foreground);
+}
+
+#btnRun:hover {
+    background: var(--vscode-button-hoverBackground);
+}
+
+#btnShell,
+#btnCli {
+    background: var(--vscode-button-secondaryBackground);
+    color: var(--vscode-button-secondaryForeground);
+}
+
+#btnShell:hover,
+#btnCli:hover {
+    background: var(--vscode-button-secondaryHoverBackground);
+}
+
+/* ---------- Varios ---------- */
+.muted {
+    color: var(--vscode-descriptionForeground);
+    font-size: 11px;
+    margin-top: 6px;
+}
+
+.spacer {
+    margin-top: 6px;
+}
+
+hr {
+    border: none;
+    border-top: 1px solid var(--vscode-widget-border, rgba(128, 128, 128, 0.25));
+    margin: 14px 0 4px;
+}
+
+.hidden {
+    display: none;
+}

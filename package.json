@@ -1,0 +1,302 @@
+{
+  "name": "vscode-psql-databases-input",
+  "displayName": "vscode psql databases input",
+  "description": "Obtiene las bases de datos de PostgreSQL, los módulos y archivos de configuración de Odoo, y los lista como inputs de launch.json",
+  "publisher": "Juuxn",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/juudev1/odoo-vscode-dev-extension"
+  },
+  "version": "0.1.3",
+  "engines": {
+    "vscode": "^1.96.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./src/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "extension.actualizarOpcionesDatabase",
+        "title": "odoo_launch_json: Actualizar Bases de Datos"
+      },
+      {
+        "command": "extension.actualizarListaModulos",
+        "title": "odoo_launch_json: Actualizar Lista de Módulos"
+      },
+      {
+        "command": "extension.actualizarArchivosConfiguracion",
+        "title": "odoo_launch_json: Actualizar Archivos de configuración"
+      },
+      {
+        "command": "extension.actualizarTodo",
+        "title": "odoo_launch_json: Actualizar Todo (config + bases de datos + módulos)"
+      },
+      {
+        "command": "extension.ejecutarOdoo",
+        "title": "odoo_launch_json: Ejecutar Odoo"
+      },
+      {
+        "command": "odoo_launch_json.debugOdoo",
+        "title": "odoo_launch_json: Depurar Odoo (asistente)"
+      },
+      {
+        "command": "odoo_launch_json.openShell",
+        "title": "odoo_launch_json: Abrir Shell de Odoo",
+        "icon": "$(terminal)"
+      },
+      {
+        "command": "odoo_launch_json.cli",
+        "title": "odoo_launch_json: Comandos CLI de Odoo (db, i18n, module, scaffold...)",
+        "icon": "$(console)"
+      },
+      {
+        "command": "odoo_launch_json.pickDatabase",
+        "title": "odoo_launch_json: Elegir Base de Datos (picker en vivo)"
+      },
+      {
+        "command": "odoo_launch_json.pickConfFile",
+        "title": "odoo_launch_json: Elegir Archivo de Configuración (picker en vivo)"
+      },
+      {
+        "command": "odoo_launch_json.pickModule",
+        "title": "odoo_launch_json: Elegir Módulos (picker en vivo)"
+      },
+      {
+        "command": "odoo_launch_json.panel.run",
+        "title": "Ejecutar con la configuración del panel",
+        "icon": "$(play)"
+      },
+      {
+        "command": "odoo_launch_json.panel.refresh",
+        "title": "Refrescar panel de Odoo",
+        "icon": "$(refresh)"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "odooLaunch",
+          "title": "Odoo",
+          "icon": "media/odoo.svg"
+        }
+      ]
+    },
+    "views": {
+      "odooLaunch": [
+        {
+          "type": "webview",
+          "id": "odooLaunchPanel",
+          "name": "Depuración",
+          "icon": "media/odoo.svg",
+          "contextualTitle": "Depuración Odoo"
+        }
+      ]
+    },
+    "debuggers": [
+      {
+        "type": "odoo",
+        "label": "Odoo (asistente)",
+        "languages": [
+          "python"
+        ],
+        "configurationAttributes": {
+          "launch": {
+            "properties": {}
+          }
+        },
+        "initialConfigurations": [
+          {
+            "name": "🚀 Odoo (asistente)",
+            "type": "odoo",
+            "request": "launch"
+          }
+        ],
+        "configurationSnippets": [
+          {
+            "label": "Odoo: Asistente interactivo",
+            "description": "Una sola configuración que pregunta acción, archivo de configuración, base de datos y módulos al lanzar",
+            "body": {
+              "name": "🚀 Odoo (asistente)",
+              "type": "odoo",
+              "request": "launch"
+            }
+          }
+        ]
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "odoo_launch_json.panel.run",
+          "when": "view == odooLaunchPanel",
+          "group": "navigation@1"
+        },
+        {
+          "command": "odoo_launch_json.openShell",
+          "when": "view == odooLaunchPanel",
+          "group": "navigation@2"
+        },
+        {
+          "command": "odoo_launch_json.cli",
+          "when": "view == odooLaunchPanel",
+          "group": "navigation@3"
+        },
+        {
+          "command": "odoo_launch_json.panel.refresh",
+          "when": "view == odooLaunchPanel",
+          "group": "navigation@4"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "odoo_launch_json.panel.run",
+          "when": "false"
+        },
+        {
+          "command": "odoo_launch_json.panel.refresh",
+          "when": "false"
+        },
+        {
+          "command": "odoo_launch_json.pickDatabase",
+          "when": "false"
+        },
+        {
+          "command": "odoo_launch_json.pickConfFile",
+          "when": "false"
+        },
+        {
+          "command": "odoo_launch_json.pickModule",
+          "when": "false"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Odoo Launch JSON",
+      "properties": {
+        "odoo_launch_json.psqlPath": {
+          "type": "string",
+          "default": "psql",
+          "description": "Ruta o nombre del ejecutable psql usado para listar las bases de datos."
+        },
+        "odoo_launch_json.pythonPath": {
+          "type": "string",
+          "default": "",
+          "description": "Intérprete de Python para el asistente de depuración. Vacío = autodetectar env/venv/.venv del workspace o usar el intérprete de la extensión de Python."
+        },
+        "odoo_launch_json.abrirShell": {
+          "type": "boolean",
+          "default": false,
+          "description": "Abrir automáticamente una terminal con odoo-bin shell (sobre la misma base de datos, con --no-http) cada vez que se lanza el debugger. La shell también puede abrirse manualmente con el comando 'Abrir Shell de Odoo' o el botón del panel."
+        },
+        "odoo_launch_json.argumentosAdicionales": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "description": "Argumentos que se agregan siempre a odoo-bin al depurar con el asistente, p. ej. [\"--limit-time-real=0\", \"--log-handler=odoo.sql_db:DEBUG\"]."
+        },
+        "odoo_launch_json.servidores": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "host": {
+                "type": "string",
+                "description": "Host del servidor (omitir para localhost)"
+              },
+              "port": {
+                "type": "number",
+                "description": "Puerto del servidor (omitir para 5432)"
+              },
+              "user": {
+                "type": "string",
+                "description": "Usuario de conexión (omitir para el usuario por defecto)"
+              }
+            }
+          },
+          "default": [],
+          "description": "Servidores PostgreSQL a consultar, p. ej. [{\"port\": 5432}, {\"port\": 5433}]. Las bases de datos de todos se combinan. Si está vacío se intenta pg_lsclusters y luego la conexión por defecto.",
+          "examples": [
+            [
+              { "port": 5432 },
+              { "port": 5433 }
+            ]
+          ]
+        },
+        "odoo_launch_json.autoDetectarClusters": {
+          "type": "boolean",
+          "default": true,
+          "description": "Si no hay servidores configurados, detectar los clusters en ejecución con pg_lsclusters (Debian/Ubuntu)."
+        },
+        "odoo_launch_json.rutasConfiguracion": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "description": "Rutas (absolutas o relativas al workspace) donde buscar archivos .conf de Odoo. Si está vacío se busca en el workspace y, en Linux/macOS, en /etc."
+        },
+        "odoo_launch_json.rutasModulos": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "description": "Rutas (absolutas o relativas al workspace) donde buscar módulos de Odoo. Si está vacío se buscan en las carpetas del workspace."
+        },
+        "odoo_launch_json.archivoManifiesto": {
+          "type": "string",
+          "default": "__manifest__.py",
+          "description": "Nombre del archivo manifiesto que identifica una carpeta como módulo de Odoo."
+        },
+        "odoo_launch_json.exclusionesModulos": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "description": "Carpetas adicionales a excluir en la búsqueda de módulos (además de .git, node_modules, __pycache__, etc.)."
+        },
+        "odoo_launch_json.profundidadMaxima": {
+          "type": "number",
+          "default": 5,
+          "minimum": 1,
+          "maximum": 15,
+          "description": "Profundidad máxima de las búsquedas recursivas de módulos y archivos de configuración."
+        },
+        "odoo_launch_json.autoUpdate.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Actualizar automáticamente las listas (bases de datos, módulos y archivos de configuración) de forma periódica. Solo actúa si el workspace ya tiene un launch.json."
+        },
+        "odoo_launch_json.autoUpdate.intervalMinutes": {
+          "type": "number",
+          "default": 10,
+          "minimum": 1,
+          "maximum": 1440,
+          "description": "Intervalo en minutos de la actualización automática."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "lint": "eslint .",
+    "pretest": "npm run lint",
+    "test": "vscode-test",
+    "vscode:prepublish": "npm run lint"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.96.0",
+    "@types/mocha": "^10.0.10",
+    "@types/node": "20.x",
+    "eslint": "^9.23.0",
+    "@vscode/test-cli": "^0.0.10",
+    "@vscode/test-electron": "^2.4.1"
+  }
+}
